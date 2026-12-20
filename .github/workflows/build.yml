@@ -3,19 +3,31 @@ name: Build Nintendo Switch NRO
 on:
   workflow_dispatch:
   push:
-    branches: [ main ]
+    branches: [main]
 
 jobs:
   build:
     runs-on: ubuntu-latest
     container:
       image: devkitpro/devkita64
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Setup devkitPro
+        run: |
+          export DEVKITPRO=/opt/devkitpro
+          export DEVKITA64=$DEVKITPRO/devkitA64
+          export PATH=$DEVKITA64/bin:$PATH
+          which aarch64-none-elf-g++
+
       - name: Build NRO
-        run: make
+        run: |
+          export DEVKITPRO=/opt/devkitpro
+          export DEVKITA64=$DEVKITPRO/devkitA64
+          export PATH=$DEVKITA64/bin:$PATH
+          make
 
       - name: Upload NRO
         uses: actions/upload-artifact@v4
