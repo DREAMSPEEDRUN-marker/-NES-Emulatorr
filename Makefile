@@ -7,6 +7,9 @@ TARGET := nes_emulator
 BUILD := build
 SOURCES := source
 INCLUDES :=
+CXX := aarch64-none-elf-g++
+CC := aarch64-none-elf-gcc
+AS := aarch64-none-elf-as
 
 ARCH := -march=armv8-a+crc+crypto -mtune=cortex-a57  -fPIE
 CFLAGS := -g -Wall -O2 -ffunction-sections -fdata-sections $(ARCH) $(INCLUDES)
