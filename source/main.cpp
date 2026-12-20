@@ -47,7 +47,6 @@ int main(int argc, char* argv[]) {
     }
     if (fsReady) fsdevUnmountDevice("sdmc");
     fsExit();
-    padExit();
     consoleExit(nullptr);
     return 0;
 }
