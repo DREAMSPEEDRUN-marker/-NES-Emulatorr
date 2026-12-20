@@ -1,4 +1,3 @@
-
 name: Build Nintendo Switch NRO
 
 on:
@@ -12,26 +11,30 @@ jobs:
     runs-on: ubuntu-latest
 
     container:
-      image: devkitpro/devkita64:latest
+      image: devkitpro/devkita64:20260219
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Check toolchain
+      - name: Diagnose devkitPro
         run: |
           echo "DEVKITPRO=$DEVKITPRO"
-          test -f "$DEVKITPRO/libnx/include/switch.h"
+          echo "Contents:"
+          ls -la /opt/devkitpro
+          echo "Searching for switch.h:"
+          find /opt/devkitpro -name switch.h -print
+          echo "Searching for switch_rules:"
+          find /opt/devkitpro -name switch_rules -print
+          echo "Compiler:"
           which aarch64-none-elf-g++
 
       - name: Build NRO
         run: |
-          make clean
           make
 
       - name: Upload NRO
         uses: actions/upload-artifact@v4
         with:
           name: NES-Emulator
-          path: nes_emulator.nro
-
+          path: "*.nro"
