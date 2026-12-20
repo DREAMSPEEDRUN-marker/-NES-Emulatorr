@@ -15,12 +15,9 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup devkitPro
+      - name: Install Switch libraries
         run: |
-          export DEVKITPRO=/opt/devkitpro
-          export DEVKITA64=$DEVKITPRO/devkitA64
-          export PATH=$DEVKITA64/bin:$PATH
-          which aarch64-none-elf-g++
+          dkp-pacman -Sy --noconfirm switch-libnx
 
       - name: Build NRO
         run: |
@@ -32,5 +29,5 @@ jobs:
       - name: Upload NRO
         uses: actions/upload-artifact@v4
         with:
-          name: nes-emulator-nro
-          path: nes_emulator.nro
+          name: NES-Emulator
+          path: "*.nro"
