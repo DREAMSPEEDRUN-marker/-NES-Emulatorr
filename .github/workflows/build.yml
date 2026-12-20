@@ -1,0 +1,24 @@
+name: Build Nintendo Switch NRO
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: devkitpro/devkita64
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build NRO
+        run: make
+
+      - name: Upload NRO
+        uses: actions/upload-artifact@v4
+        with:
+          name: nes-emulator-nro
+          path: nes_emulator.nro
