@@ -17,24 +17,26 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Diagnose devkitPro
+      - name: Setup devkitPro
         run: |
+          export DEVKITPRO=/opt/devkitpro
+          export DEVKITA64=$DEVKITPRO/devkitA64
+          export PATH=$DEVKITA64/bin:$PATH
           echo "DEVKITPRO=$DEVKITPRO"
-          echo "Contents:"
-          ls -la /opt/devkitpro
-          echo "Searching for switch.h:"
-          find /opt/devkitpro -name switch.h -print
-          echo "Searching for switch_rules:"
-          find /opt/devkitpro -name switch_rules -print
-          echo "Compiler:"
+          echo "DEVKITA64=$DEVKITA64"
           which aarch64-none-elf-g++
+          test -f "$DEVKITPRO/libnx/include/switch.h"
 
       - name: Build NRO
         run: |
+          export DEVKITPRO=/opt/devkitpro
+          export DEVKITA64=$DEVKITPRO/devkitA64
+          export PATH=$DEVKITA64/bin:$PATH
+          make clean
           make
 
       - name: Upload NRO
         uses: actions/upload-artifact@v4
         with:
           name: NES-Emulator
-          path: "*.nro"
+          path: nes_emulator.nro
